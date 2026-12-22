@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T16:25:46+00:00",
+  "title": "Design System: Fortune Cookie Generator",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "primary",
+        "displayName": "Hot Pink Ground",
+        "canonical": "#f25c9a",
+        "tonalRamp": [
+          "oklch(15% 0.077 358)",
+          "oklch(26% 0.125 358)",
+          "oklch(38% 0.163 358)",
+          "oklch(49% 0.192 358)",
+          "oklch(61% 0.192 358)",
+          "oklch(72% 0.154 358)",
+          "oklch(84% 0.096 358)",
+          "oklch(95% 0.038 358)"
+        ]
+      },
+      "shell": {
+        "role": "primary",
+        "displayName": "Yolk Yellow",
+        "canonical": "#ffc21a",
+        "tonalRamp": [
+          "oklch(15% 0.068 85)",
+          "oklch(26% 0.110 85)",
+          "oklch(38% 0.144 85)",
+          "oklch(49% 0.169 85)",
+          "oklch(61% 0.169 85)",
+          "oklch(72% 0.135 85)",
+          "oklch(84% 0.085 85)",
+          "oklch(95% 0.034 85)"
+        ]
+      },
+      "over": {
+        "role": "secondary",
+        "displayName": "Red-Orange Overprint",
+        "canonical": "#f0561d",
+        "tonalRamp": [
+          "oklch(15% 0.080 38)",
+          "oklch(26% 0.130 38)",
+          "oklch(38% 0.170 38)",
+          "oklch(49% 0.200 38)",
+          "oklch(61% 0.200 38)",
+          "oklch(72% 0.160 38)",
+          "oklch(84% 0.100 38)",
+          "oklch(95% 0.040 38)"
+        ]
+      },
+      "key": {
+        "role": "neutral",
+        "displayName": "Plum Key",
+        "canonical": "#3a1240",
+        "tonalRamp": [
+          "oklch(15% 0.037 322)",
+          "oklch(26% 0.060 322)",
+          "oklch(38% 0.078 322)",
+          "oklch(49% 0.092 322)",
+          "oklch(61% 0.092 322)",
+          "oklch(72% 0.074 322)",
+          "oklch(84% 0.046 322)",
+          "oklch(95% 0.018 322)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The page name only."
+      },
+      "body": {
+        "displayName": "Fortune",
+        "purpose": "The fortune on the slip."
+      },
+      "label": {
+        "displayName": "Button label",
+        "purpose": "The break button."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Settling curve for register, hover strain and parting halves."
+      },
+      {
+        "name": "snap",
+        "value": "110ms",
+        "purpose": "Press to break on the first cookie; other break effects are delayed from it."
+      },
+      {
+        "name": "snap-again",
+        "value": "440ms",
+        "purpose": "Press to break on repeats, including the new cookie's drop."
+      },
+      {
+        "name": "register",
+        "value": "900ms",
+        "purpose": "Inks slide into register on load."
+      },
+      {
+        "name": "part",
+        "value": "620ms",
+        "purpose": "Halves move apart."
+      },
+      {
+        "name": "unfurl",
+        "value": "520ms cubic-bezier(0.25, 0.6, 0.3, 1)",
+        "purpose": "Slip opens, 140ms after the snap."
+      },
+      {
+        "name": "crumbs",
+        "value": "1000ms",
+        "purpose": "Crumbs arc and fall."
+      },
+      {
+        "name": "fall",
+        "value": "340ms cubic-bezier(0.5, 0, 0.9, 0.5)",
+        "purpose": "The previous cookie and slip leave."
+      },
+      {
+        "name": "appear",
+        "value": "240ms ease-out",
+        "purpose": "Slip fade under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "portrait",
+        "value": "(max-aspect-ratio: 4 / 5)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Break Button",
+      "kind": "button",
+      "refersTo": "button-break",
+      "description": "The page's one control: breaks a cookie, then another.",
+      "html": "<button class=\"ds-break\" type=\"button\">Break a cookie</button>",
+      "css": ".ds-break { padding: 0.7em 1.5em 0.75em; border: 0; border-radius: 0; background: var(--key); color: var(--paper); font-family: 'Jost', Futura, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.1; white-space: nowrap; cursor: pointer; transition: background-color 160ms, color 160ms; } .ds-break:active { transform: scale(0.96); } @media (hover: hover) { .ds-break:hover { background: var(--paper); color: var(--key); } } .ds-break:focus-visible { outline: 4px solid var(--paper); outline-offset: 4px; }"
+    },
+    {
+      "name": "Fortune Slip",
+      "kind": "custom",
+      "refersTo": "fortune-slip",
+      "description": "Tilted paper strip that carries the fortune.",
+      "html": "<div class=\"ds-slip\"><span class=\"ds-slip-text\">Whatever your goal is in life, embrace it, visualize it, and it will be yours.</span></div>",
+      "css": ".ds-slip { box-sizing: border-box; display: grid; place-items: center; width: min(86vw, 720px, max(130vh, 20em)); max-width: 100%; min-height: 3.6em; padding: 0.7em 1.1em; border: 4px solid var(--key); background: var(--paper); color: var(--key); font-family: 'Jost', Futura, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(1.35rem, min(5vw, 6vh), 2.4rem); line-height: 1.2; text-align: center; transform: rotate(-2deg); } .ds-slip-text { max-width: 24em; text-wrap: balance; }"
+    },
+    {
+      "name": "Cookie",
+      "kind": "custom",
+      "description": "The resting cookie, drawn in flat inks. The break itself lives in the app.",
+      "html": "<svg class=\"ds-cookie\" viewBox=\"0 0 400 250\" aria-hidden=\"true\"><path class=\"ds-over\" d=\"M18 212C8 106 90 12 206 12s190 94 176 200c-5 32-38 38-56 12-26-36-68-60-116-64q-10-1-20 0c-48 4-92 28-118 64-18 26-49 20-54-12z\"/><path class=\"ds-key\" d=\"M150 34C236 4 344 62 378 186 336 88 250 34 150 34z\"/><path class=\"ds-paper\" d=\"M280 74C290 50 304 28 322 6l38 27c-17 18-31 40-42 66z\"/><path class=\"ds-shell\" d=\"M18 212C12 118 82 38 178 36c96-2 176 66 204 176 -5 32-38 38-56 12-26-36-68-60-116-64q-10-1-20 0c-48 4-92 28-118 64-18 26-49 20-54-12z\"/><path class=\"ds-over\" d=\"M200 160c-4-26 2-48 18-66 0 26 8 48 26 71q-22-5-44-5z\"/><path class=\"ds-over\" d=\"M210 160c48 4 90 28 116 64 18 26 51 20 56-12C366 226 350 222 334 202 304 166 262 148 210 160z\"/><path class=\"ds-paper\" d=\"M52 176c6-52 38-90 84-106-32 26-52 60-60 102-3 16-26 20-24 4z\"/></svg>",
+      "css": ".ds-cookie { display: block; width: 100%; max-width: 400px; overflow: visible; } .ds-shell { fill: var(--shell); } .ds-over { fill: var(--over); } .ds-key { fill: var(--key); } .ds-paper { fill: var(--paper); }"
+    },
+    {
+      "name": "Lettering",
+      "kind": "custom",
+      "description": "The page name on one small line, in plum on pink.",
+      "html": "<div class=\"ds-title\">Fortune Cookie Generator</div>",
+      "css": ".ds-title { color: var(--key); font-family: 'Jost', Futura, 'Century Gothic', sans-serif; font-size: clamp(1.25rem, min(7vw, 8vh), 2.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Matchbox Label",
+    "overview": "The whole screen is one printed label: a hot pink ground, an oversized flat cookie, and the page name in small, heavy geometric lettering. Everything looks like a few solid inks laid on paper. There are no panels, navigation or supporting copy.\n\nMotion belongs to the object. The cookie strains, squeezes, snaps and drops crumbs, and the fortune unfurls from the break. The lettering and the button's position hold still while it happens.",
+    "keyCharacteristics": [
+      "Five flat inks, each a solid fill",
+      "One illustration at poster scale",
+      "One type family in two weights",
+      "Square-cornered controls against a curved cookie",
+      "Physical motion on the cookie, stillness everywhere else"
+    ],
+    "rules": [
+      {
+        "name": "The Five Inks Rule",
+        "body": "Every shape is a solid fill of one of the five inks. Shade comes from a second ink, never a tint or gradient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Key Ink Rule",
+        "body": "Plum prints last. Lettering sits above the cookie wherever the two overlap.",
+        "section": "colors"
+      },
+      {
+        "name": "The Clear Title Rule",
+        "body": "The slip never covers the page name. Title, slip and button sit in page flow, so when space runs out the page grows and scrolls instead of overlapping or shrinking text.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do build new artwork from solid shapes in the five inks.",
+      "Do cap large sizes by viewport height as well as width.",
+      "Do time break effects from the snap, so squeeze, crumbs and slip stay in step.",
+      "Do give every new movement a reduced-motion state that still shows the fortune."
+    ],
+    "donts": [
+      "Don't add shadows, gradients or blur.",
+      "Don't round the corners of the button or slip.",
+      "Don't set type lighter than 600, the lowest weight the page declares.",
+      "Don't set text in white directly on the pink ground; white text sits on plum."
+    ]
+  }
+}

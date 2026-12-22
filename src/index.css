@@ -1,13 +1,29 @@
+:root {
+  --ground: #f25c9a;
+  --shell: #ffc21a;
+  --over: #f0561d;
+  --key: #3a1240;
+  --paper: #ffffff;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  background: var(--ground);
+  color: var(--key);
+  font-family: 'Jost', Futura, 'Century Gothic', sans-serif;
+  font-weight: 600;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+::selection {
+  background: var(--key);
+  color: var(--shell);
 }
