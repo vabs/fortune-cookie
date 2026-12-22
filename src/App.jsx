@@ -60,8 +60,11 @@ const App = () => {
     // The new fortune can move or scroll the page. Hold the outgoing cookie where
     // it was on screen when pressed, so it falls from there instead of jumping.
     if (leavingRef.current) {
-      const shift = pressedAt.current - stageRef.current.getBoundingClientRect().top;
-      leavingRef.current.style.top = `${shift}px`;
+      const stage = stageRef.current;
+      const { top, height } = stage.getBoundingClientRect();
+      leavingRef.current.style.top = `${pressedAt.current - top}px`;
+      // The next cookie drops from just above the screen, wherever it will land.
+      stage.style.setProperty('--drop', `${-Math.max(0, top + height * 1.1)}px`);
     }
   }, [round]);
 
@@ -76,6 +79,11 @@ const App = () => {
       fortune: pickFortune(state.fortune),
       previous: state.fortune,
     }));
+  };
+
+  // Holding Enter repeats clicks, which would swap fortunes before they are read.
+  const ignoreHeldEnter = (event) => {
+    if (event.key === 'Enter' && event.repeat) event.preventDefault();
   };
 
   return (
@@ -115,7 +123,12 @@ const App = () => {
         </div>
       </div>
 
-      <button className="break" type="button" onClick={breakCookie}>
+      <button
+        className="break"
+        type="button"
+        onClick={breakCookie}
+        onKeyDown={ignoreHeldEnter}
+      >
         {round ? 'Break another' : 'Break a cookie'}
       </button>
     </main>

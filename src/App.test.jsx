@@ -48,3 +48,11 @@ test('the cookie itself can be broken', () => {
   fireEvent.click(container.querySelector('.whole'));
   expect(getByRole('status')).not.toBeEmptyDOMElement();
 });
+
+test('holding Enter does not keep breaking cookies', () => {
+  const { getByRole } = render(<App />);
+  const button = getByRole('button');
+  // fireEvent returns false when the default action, a click, is prevented.
+  expect(fireEvent.keyDown(button, { key: 'Enter' })).toBe(true);
+  expect(fireEvent.keyDown(button, { key: 'Enter', repeat: true })).toBe(false);
+});
