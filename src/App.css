@@ -1,114 +1,380 @@
-@import url('https://fonts.googleapis.com/css2?family=Rochester&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap');
-
-.App {
-  text-align: center;
+.label {
+  --cookie: min(1040px, 74vw, 112vh);
   position: relative;
-}
-
-.App-header {
-  background-color: rgba(244, 113, 113, 0.99);
+  display: grid;
+  place-items: center;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  overflow: hidden;
 }
 
-.App-header h1 {
-  letter-spacing: 6px;
-  font-size: 3.4em;
-  font-family: 'Rochester', cursive;
+@supports (height: 100svh) {
+  .label {
+    min-height: 100svh;
+  }
 }
+
+/* Lettering */
+
+/* Key ink prints last, so the lettering stays on top of the cookie. */
+.title {
+  position: absolute;
+  z-index: 1;
+  top: min(40px, 5vh);
+  left: min(48px, 5vw);
+  margin: 0;
+  font-size: min(2.5rem, 7vw, 8vh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Cookie */
+
+.stage {
+  /* The moment the shell gives way, counted from the press. */
+  --snap: 110ms;
+  position: relative;
+  width: var(--cookie);
+}
+
+.stage.is-again {
+  --snap: 440ms;
+}
+
+.cookie {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.ink-shell { fill: var(--shell); }
+.ink-over { fill: var(--over); }
+.ink-key { fill: var(--key); }
+.ink-paper { fill: var(--paper); }
+
+.half {
+  transform-origin: 200px 170px;
+}
+
+/* Only the drawn cookie takes presses. Bare ground around it does nothing, so a
+   stray tap cannot replace a fortune. */
+.whole,
+.broken {
+  cursor: pointer;
+  pointer-events: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.broken .half {
+  pointer-events: visiblePainted;
+}
+
+.hit {
+  fill: none;
+}
+
+.whole .hit {
+  pointer-events: all;
+}
+
+.whole .tab {
+  pointer-events: visiblePainted;
+}
+
+/* Pointing at the cookie strains it along the break. */
+.whole .half {
+  transition: transform 260ms var(--out);
+}
+
+@media (hover: hover) {
+  .whole:hover .half-l,
+  .stage:not(.is-again) .broken:hover .half-l { transform: rotate(-1.6deg); }
+  .whole:hover .half-r,
+  .stage:not(.is-again) .broken:hover .half-r { transform: rotate(1.6deg); }
+}
+
+/* On load the inks slide into register, as if the label were just printed. */
+.whole .plate {
+  animation: register 900ms var(--out) both;
+}
+
+.whole .plate-over { --from: 14px, 9px; }
+.whole .plate-paper { --from: -16px, 7px; }
+
+@keyframes register {
+  from { transform: translate(var(--from)); }
+}
+
+/* The break */
+
+.broken .cookie {
+  animation: squeeze var(--snap) ease-in both;
+}
+
+.is-again .broken .cookie {
+  animation-name: drop-and-squeeze;
+}
+
+.half { --gap: 52px; }
+.half-l { --part: translate(calc(var(--gap) * -1), 12px) rotate(-17deg); }
+.half-r { --part: translate(var(--gap), 12px) rotate(17deg); }
+
+.broken .half {
+  animation: part 620ms var(--out) var(--snap) both;
+}
+
+.leaving .cookie {
+  transform: scale(0.96, 0.92);
+}
+
+.leaving .half {
+  transform: var(--part);
+}
+
+.broken .tab {
+  animation: tuck 110ms ease-in calc(var(--snap) - 110ms) both;
+}
+
+.leaving .tab {
+  opacity: 0;
+}
+
+@keyframes squeeze {
+  to { transform: scale(0.96, 0.92); }
+}
+
+@keyframes drop-and-squeeze {
+  0%, 20% { transform: translateY(-160%); }
+  74% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  100% { transform: scale(0.96, 0.92); }
+}
+
+@keyframes part {
+  to { transform: var(--part); }
+}
+
+/* The paper slides back inside before the shell gives way. */
+@keyframes tuck {
+  to { transform: translate(-44px, 64px); }
+}
+
+/* Crumbs */
+
+.crumbs {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.crumbs i {
+  position: absolute;
+  opacity: 0;
+  animation: crumb-across 1000ms linear var(--snap);
+}
+
+.crumbs b {
+  display: block;
+  animation: crumb-fall 1000ms linear var(--snap) both;
+}
+
+.crumbs b::before {
+  content: '';
+  display: block;
+  width: calc(var(--cookie) * 0.017 * var(--s));
+  height: calc(var(--cookie) * 0.013 * var(--s));
+  background: var(--shell);
+  animation: crumb-spin 1000ms linear var(--snap) both;
+}
+
+.crumbs i:nth-child(3n) b::before { background: var(--over); }
+
+/* Sideways speed stays constant while height rises and falls, so each crumb arcs. */
+@keyframes crumb-across {
+  from { opacity: 1; }
+  to {
+    opacity: 1;
+    transform: translateX(calc(var(--cookie) * var(--x) / 50));
+  }
+}
+
+@keyframes crumb-fall {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+  35% {
+    transform: translateY(calc(var(--cookie) * var(--y) / 100));
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  100% { transform: translateY(90vh); }
+}
+
+@keyframes crumb-spin {
+  to { transform: rotate(420deg); }
+}
+
+/* Fortune */
 
 .fortune {
-  font-family: 'Roboto', sans-serif;
-  color: black;
-  font-size: 1.6em;
-  padding: 5px;
+  margin: 0;
 }
 
-.fortune-wrapper {
-  background-image: url('cookie.png');
-  height: 400px;
-  z-index: 100;
-  background-size: 700px;
-  background-repeat: no-repeat;
-  background-position: center;
-  width: 100%;
-}
-
-.btn {
-  display: inline-block;
-  border-radius: 8px;
-  box-shadow: 0 8px 16px 0 rgba(0,0,0,0), 0 6px 20px 0 rgba(0,0,0,0.19);
-  padding: 20px 50px;
-  background-color: rgba(255, 200, 112, 1);
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.btn:hover, .btn:active, .btn:focus {
-  border-radius: 8px;
-  box-shadow: 0 8px 16px 0 rgba(0,0,0,0), 0 6px 20px 0 rgba(0,0,0,0.19);
-}
-
-
-.custom-shape-divider-bottom-1591662039 {
+.slip {
+  --anchor: -50%;
   position: absolute;
-  bottom: 0;
+  top: 36%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(86vw, 720px, 130vh);
+  min-height: 3.6em;
+  padding: 0.7em 1.1em;
+  border: 4px solid var(--key);
+  background: var(--paper);
+  color: var(--key);
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  text-align: center;
+  transform: translate(-50%, var(--anchor)) rotate(-2deg);
+}
+
+.slip-text {
+  max-width: 24em;
+  text-wrap: balance;
+}
+
+.fortune .slip {
+  animation: unfurl 520ms cubic-bezier(0.25, 0.6, 0.3, 1) calc(var(--snap) + 140ms) both;
+}
+
+@keyframes unfurl {
+  from {
+    clip-path: inset(0 50%);
+    transform: translate(-50%, var(--anchor)) rotate(-9deg);
+  }
+  to {
+    clip-path: inset(0 0);
+  }
+}
+
+/* What is left of the last cookie falls off the label. */
+.leaving {
+  position: absolute;
+  top: 0;
+  right: 0;
   left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
-  transform: rotate(180deg);
+  pointer-events: none;
+  animation: fall 340ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
 }
 
-.custom-shape-divider-bottom-1591662039 svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 1.3px);
-  height: 101px;
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(7deg);
+    visibility: hidden;
+  }
 }
 
-.custom-shape-divider-bottom-1591662039 .shape-fill {
-  fill: #FFFFFF;
+/* Control */
+
+.break {
+  position: absolute;
+  top: 77%;
+  left: 50%;
+  padding: 0.7em 1.5em 0.75em;
+  border: 0;
+  border-radius: 0;
+  background: var(--key);
+  color: var(--paper);
+  font: inherit;
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+  transition: background-color 160ms, color 160ms;
 }
 
-/* Small devices (landscape phones, 576px and up) */
-@media (max-width: 576px) { 
-  .App-header h1 {
-    font-size: 2em;
-  }
-  .fortune-wrapper {
-    height: 250px;
-    background-size: 250px;
-  }
- }
+.break:active {
+  transform: translateX(-50%) scale(0.96);
+}
 
-/* Medium devices (tablets, 768px and up) */
-@media (max-width: 768px) {
-  .App-header h1 {
-    font-size: 2em;
+@media (hover: hover) {
+  .break:hover {
+    background: var(--paper);
+    color: var(--key);
   }
-  .fortune-wrapper {
-    height: 300px;
-    background-size: 300px;
-  }
- }
+}
 
-/* Medium devices (tablets, less than 992px) */
-@media (max-width: 991.98px) {
-  .App-header h1 {
-    font-size: 3em;
+.break:focus-visible {
+  outline: 4px solid var(--paper);
+  outline-offset: 4px;
+}
+
+/* Tall, narrow screens: the cookie runs to the edges and the button clears its arch. */
+@media (max-aspect-ratio: 4 / 5) {
+  .label {
+    --cookie: min(94vw, 80vh);
   }
-  .fortune-wrapper {
-    height: 300px;
-    background-size: 600px;
+
+  .half {
+    --gap: 26px;
   }
-  .custom-shape-divider-bottom-1591662039 {
-    bottom: -22px;
+
+  /* The slip rises into the space under the title so the break stays in view. */
+  .slip {
+    --anchor: -100%;
+    top: 22%;
+    width: min(86vw, 720px);
+    font-size: clamp(1.25rem, 6.2vw, 2.4rem);
   }
- }
+
+  .break {
+    top: calc(100% + 28px);
+    font-size: clamp(1.3rem, 4vw, 2rem);
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whole .plate,
+  .broken .cookie,
+  .is-again .broken .cookie {
+    animation: none;
+  }
+
+  .whole .half {
+    transition: none;
+  }
+
+  .broken .cookie {
+    transform: scale(0.96, 0.92);
+  }
+
+  .stage .broken .half-l,
+  .stage .broken .half-r,
+  .stage:not(.is-again) .broken:hover .half-l,
+  .stage:not(.is-again) .broken:hover .half-r {
+    animation: none;
+    transform: var(--part);
+  }
+
+  .broken .tab {
+    animation: none;
+    opacity: 0;
+  }
+
+  .crumbs,
+  .leaving {
+    display: none;
+  }
+
+  .fortune .slip {
+    animation: appear 240ms ease-out both;
+  }
+}

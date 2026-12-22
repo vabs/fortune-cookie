@@ -1,0 +1,101 @@
+import React, { useRef, useState } from 'react';
+import Cookie from './Cookie';
+import fortunes from './fortunes';
+import './App.css';
+
+// x and y are how far each crumb is thrown, as a share of the cookie's width.
+const CRUMBS = [
+  [-30, -16, 1.3], [-21, -25, 0.8], [-13, -15, 1], [-7, -29, 0.7],
+  [3, -21, 1.2], [9, -31, 0.8], [16, -17, 1], [24, -24, 0.7],
+  [31, -13, 1.2], [-17, -6, 0.7], [13, -7, 0.8], [-3, -11, 0.9],
+];
+
+// How long until the new slip can be read. Presses before then are ignored, so
+// a double-click never throws away a fortune nobody saw.
+const FIRST_BREAK_MS = 450;
+const NEXT_BREAK_MS = 780;
+const REDUCED_MOTION_MS = 200;
+
+const breakDuration = (isFirst) => {
+  const reduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return REDUCED_MOTION_MS;
+  return isFirst ? FIRST_BREAK_MS : NEXT_BREAK_MS;
+};
+
+const pickFortune = (previous) => {
+  const others = fortunes.filter((fortune) => fortune !== previous);
+  return others[Math.floor(Math.random() * others.length)];
+};
+
+const Slip = ({ children }) => (
+  <span className="slip">
+    <span className="slip-text">{children}</span>
+  </span>
+);
+
+const App = () => {
+  const [{ round, fortune, previous }, setState] = useState({
+    round: 0,
+    fortune: null,
+    previous: null,
+  });
+
+  const readableAt = useRef(0);
+
+  const breakCookie = () => {
+    const now = Date.now();
+    if (now < readableAt.current) return;
+    readableAt.current = now + breakDuration(round === 0);
+
+    setState((state) => ({
+      round: state.round + 1,
+      fortune: pickFortune(state.fortune),
+      previous: state.fortune,
+    }));
+  };
+
+  return (
+    <main className="label">
+      <h1 className="title">Fortune Cookie Generator</h1>
+
+      <div className={`stage ${round > 1 ? 'is-again' : ''}`}>
+        {previous && (
+          <div className="leaving" key={`leaving-${round}`} aria-hidden="true">
+            <Cookie id="old" />
+            <Slip>{previous}</Slip>
+          </div>
+        )}
+
+        {/* The button below is the accessible control; this is a larger target for pointers.
+            The first break keeps the resting cookie's element, so it starts from its hover pose. */}
+        <div
+          className={round ? 'broken' : 'whole'}
+          key={`cookie-${Math.max(round, 1)}`}
+          onClick={breakCookie}
+        >
+          <Cookie id="new" />
+          {round > 0 && (
+            <div className="crumbs" aria-hidden="true">
+              {CRUMBS.map(([x, y, size], i) => (
+                <i key={i} style={{ '--x': x, '--y': y, '--s': size }}>
+                  <b />
+                </i>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <p className="fortune" role="status">
+          {fortune && <Slip key={round}>{fortune}</Slip>}
+        </p>
+
+        <button className="break" type="button" onClick={breakCookie}>
+          {round ? 'Break another' : 'Break a cookie'}
+        </button>
+      </div>
+    </main>
+  );
+};
+
+export default App;
