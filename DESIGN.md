@@ -16,12 +16,12 @@ typography:
     letterSpacing: "-0.02em"
   body:
     fontFamily: "Jost, Futura, 'Century Gothic', sans-serif"
-    fontSize: "clamp(1.1rem, min(5vw, 6vh), 2.4rem)"
+    fontSize: "min(clamp(1.1rem, min(5vw, 6vh), 2.4rem), 5.5vw, 6vh, 48px)"
     fontWeight: 600
     lineHeight: 1.2
   label:
     fontFamily: "Jost, Futura, 'Century Gothic', sans-serif"
-    fontSize: "clamp(1.2rem, 1.9vw, 1.6rem)"
+    fontSize: "min(clamp(1.2rem, 1.9vw, 1.6rem), 6.2vw, 7vh)"
     fontWeight: 600
     lineHeight: 1.1
 rounded:
@@ -91,8 +91,8 @@ Four loud, saturated inks and white, used as solid fills.
 
 ### Hierarchy
 - **Display** (800, `min(2.5rem, 7vw, 8vh)`, 1): the page name only, always on one line.
-- **Body** (600, `clamp(1.1rem, min(5vw, 6vh), 2.4rem)`, 1.2): the fortune, centred and balanced, at most 24em wide. On tall, narrow screens it is `clamp(1.1rem, min(6.2vw, 3.2vh), 2.4rem)`.
-- **Label** (600, `clamp(1.2rem, 1.9vw, 1.6rem)`, 1.1): the button. On tall, narrow screens it is `clamp(1.3rem, 4vw, 2rem)`.
+- **Body** (600, `min(clamp(1.1rem, min(5vw, 6vh), 2.4rem), 5.5vw, 6vh, 48px)`, 1.2): the fortune, centred and balanced, at most 24em wide. On tall, narrow screens it is `min(clamp(1.1rem, min(6.2vw, 3.2vh), 2.4rem), 6.2vw, 4vh, 48px)`.
+- **Label** (600, `min(clamp(1.2rem, 1.9vw, 1.6rem), 6.2vw, 7vh)`, 1.1): the button. On tall, narrow screens it is `min(clamp(1.3rem, 4vw, 2rem), 6.5vw, 5.2vh)`.
 
 All text is in sentence or title case.
 
