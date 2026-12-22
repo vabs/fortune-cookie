@@ -1,4 +1,5 @@
 .label {
+  --screen: 100vh;
   --cookie: min(1040px, 74vw, 112vh);
   --height: calc(var(--cookie) * 0.625);
   --slip: min(86vw, 720px, max(130vh, 20em));
@@ -12,9 +13,12 @@
   display: grid;
   /* Equal space above and below centres the cookie. When the title and fortune
      need more room than that, the page grows and scrolls instead of overlapping. */
-  grid-template-rows: minmax(min-content, 1fr) auto minmax(min-content, 1fr);
+  grid-template-rows:
+    minmax(min-content, 1fr)
+    auto
+    minmax(min-content, calc((var(--screen) - var(--height)) / 2));
   justify-items: center;
-  min-height: 100vh;
+  min-height: var(--screen);
   overflow: hidden;
 }
 
@@ -24,7 +28,7 @@
 
 @supports (height: 100svh) {
   .label {
-    min-height: 100svh;
+    --screen: 100svh;
   }
 }
 
