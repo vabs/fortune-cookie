@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import Cookie from './Cookie';
 import fortunes from './fortunes';
 import './App.css';
@@ -44,25 +44,24 @@ const App = () => {
 
   const readableAt = useRef(0);
 
-  // A taller or shorter fortune can move the cookie. Hold the outgoing one where
-  // it was when pressed, so it falls from there instead of jumping first.
   const stageRef = useRef(null);
   const leavingRef = useRef(null);
+  const fortuneRef = useRef(null);
   const pressedAt = useRef(0);
   useLayoutEffect(() => {
-    if (leavingRef.current) {
-      leavingRef.current.style.top = `${pressedAt.current - stageRef.current.offsetTop}px`;
-    }
-  }, [round]);
-
-  // On screens too small to show everything, bring the new fortune into view.
-  const fortuneRef = useRef(null);
-  useEffect(() => {
+    // On screens too small to show everything, bring the new fortune into view.
+    // One taller than the screen is read from its first line.
     const slip = fortuneRef.current;
     if (round && slip.scrollIntoView) {
-      // One taller than the screen is read from its first line.
       const block = slip.offsetHeight > window.innerHeight ? 'start' : 'nearest';
       slip.scrollIntoView({ block });
+    }
+
+    // The new fortune can move or scroll the page. Hold the outgoing cookie where
+    // it was on screen when pressed, so it falls from there instead of jumping.
+    if (leavingRef.current) {
+      const shift = pressedAt.current - stageRef.current.getBoundingClientRect().top;
+      leavingRef.current.style.top = `${shift}px`;
     }
   }, [round]);
 
@@ -70,7 +69,7 @@ const App = () => {
     const now = Date.now();
     if (now < readableAt.current) return;
     readableAt.current = now + breakDuration(round === 0);
-    pressedAt.current = stageRef.current.offsetTop;
+    pressedAt.current = stageRef.current.getBoundingClientRect().top;
 
     setState((state) => ({
       round: state.round + 1,
