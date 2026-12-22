@@ -10,11 +10,12 @@ const CRUMBS = [
   [31, -13, 1.2], [-17, -6, 0.7], [13, -7, 0.8], [-3, -11, 0.9],
 ];
 
-// How long until the new slip can be read. Presses before then are ignored, so
-// a double-click never throws away a fortune nobody saw.
-const FIRST_BREAK_MS = 450;
-const NEXT_BREAK_MS = 780;
-const REDUCED_MOTION_MS = 200;
+// How long until the new slip is fully open. Presses before then are ignored, so
+// a double-click never throws away a fortune nobody saw. Each matches the end of
+// the slip's animation in App.css: --snap + 140ms + 520ms, or 240ms when reduced.
+const FIRST_BREAK_MS = 770;
+const NEXT_BREAK_MS = 1100;
+const REDUCED_MOTION_MS = 240;
 
 const breakDuration = (isFirst) => {
   const reduced =

@@ -164,7 +164,7 @@
       "refersTo": "fortune-slip",
       "description": "Tilted paper strip that carries the fortune.",
       "html": "<div class=\"ds-slip\"><span class=\"ds-slip-text\">Whatever your goal is in life, embrace it, visualize it, and it will be yours.</span></div>",
-      "css": ".ds-slip { box-sizing: border-box; display: grid; place-items: center; width: min(86vw, 720px, 130vh); max-width: 100%; min-height: 3.6em; padding: 0.7em 1.1em; border: 4px solid var(--key); background: var(--paper); color: var(--key); font-family: 'Jost', Futura, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.2; text-align: center; transform: rotate(-2deg); } .ds-slip-text { max-width: 24em; text-wrap: balance; }"
+      "css": ".ds-slip { box-sizing: border-box; display: grid; place-items: center; width: min(86vw, 720px, 130vh); max-width: 100%; min-height: 3.6em; padding: 0.7em 1.1em; border: 4px solid var(--key); background: var(--paper); color: var(--key); font-family: 'Jost', Futura, 'Century Gothic', sans-serif; font-weight: 600; font-size: clamp(1.1rem, min(5vw, 6vh), 2.4rem); line-height: 1.2; text-align: center; transform: rotate(-2deg); } .ds-slip-text { max-width: 24em; text-wrap: balance; }"
     },
     {
       "name": "Cookie",

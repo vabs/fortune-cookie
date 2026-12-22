@@ -75,6 +75,11 @@
   fill: none;
 }
 
+/* The tab is out of sight once the cookie breaks. */
+.broken .tab {
+  pointer-events: none;
+}
+
 .whole .hit {
   pointer-events: all;
 }
@@ -235,7 +240,7 @@
   border: 4px solid var(--key);
   background: var(--paper);
   color: var(--key);
-  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  font-size: clamp(1.1rem, min(5vw, 6vh), 2.4rem);
   line-height: 1.2;
   text-align: center;
   transform: translate(-50%, var(--anchor)) rotate(-2deg);
@@ -328,7 +333,7 @@
     --anchor: -100%;
     top: 22%;
     width: min(86vw, 720px);
-    font-size: clamp(1.25rem, 6.2vw, 2.4rem);
+    font-size: clamp(1.1rem, min(6.2vw, 3.2vh), 2.4rem);
   }
 
   .break {

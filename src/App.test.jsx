@@ -15,7 +15,7 @@ test('every break gives a listed fortune, never the same one twice running', () 
   const clock = vi.spyOn(Date, 'now').mockReturnValue(1000);
   let last = '';
   for (let i = 0; i < 100; i += 1) {
-    clock.mockReturnValue(1000 * (i + 2));
+    clock.mockReturnValue(2000 * (i + 2));
     fireEvent.click(getByRole('button'));
     const fortune = getByRole('status').textContent;
     expect(fortunes).toContain(fortune);
@@ -26,12 +26,21 @@ test('every break gives a listed fortune, never the same one twice running', () 
   clock.mockRestore();
 });
 
-test('a double-click keeps the first fortune', () => {
+test('presses are ignored until the fortune is fully open', () => {
+  const clock = vi.spyOn(Date, 'now').mockReturnValue(1000);
   const { getByRole } = render(<App />);
   fireEvent.click(getByRole('button'));
   const fortune = getByRole('status').textContent;
+
+  // The slip finishes opening 770ms after the first press.
+  clock.mockReturnValue(1769);
   fireEvent.click(getByRole('button'));
   expect(getByRole('status').textContent).toBe(fortune);
+
+  clock.mockReturnValue(1770);
+  fireEvent.click(getByRole('button'));
+  expect(getByRole('status').textContent).not.toBe(fortune);
+  clock.mockRestore();
 });
 
 test('the cookie itself can be broken', () => {

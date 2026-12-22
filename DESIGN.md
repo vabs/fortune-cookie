@@ -16,7 +16,7 @@ typography:
     letterSpacing: "-0.02em"
   body:
     fontFamily: "Jost, Futura, 'Century Gothic', sans-serif"
-    fontSize: "clamp(1.5rem, 3vw, 2.4rem)"
+    fontSize: "clamp(1.1rem, min(5vw, 6vh), 2.4rem)"
     fontWeight: 600
     lineHeight: 1.2
   label:
@@ -91,7 +91,7 @@ Four loud, saturated inks and white, used as solid fills.
 
 ### Hierarchy
 - **Display** (800, `min(2.5rem, 7vw, 8vh)`, 1): the page name only, always on one line.
-- **Body** (600, `clamp(1.5rem, 3vw, 2.4rem)`, 1.2): the fortune, centred and balanced, at most 24em wide. On tall, narrow screens it is `clamp(1.25rem, 6.2vw, 2.4rem)`.
+- **Body** (600, `clamp(1.1rem, min(5vw, 6vh), 2.4rem)`, 1.2): the fortune, centred and balanced, at most 24em wide. On tall, narrow screens it is `clamp(1.1rem, min(6.2vw, 3.2vh), 2.4rem)`.
 - **Label** (600, `clamp(1.2rem, 1.9vw, 1.6rem)`, 1.1): the button. On tall, narrow screens it is `clamp(1.3rem, 4vw, 2rem)`.
 
 All text is in sentence or title case.
@@ -135,7 +135,7 @@ The cookie is all broad curves, broken along a jagged line. Crumbs, button and s
 ### Fortune Slip
 - **Style:** white paper, plum text, 4px plum border, laid across the broken halves, or above them in portrait.
 - **Entrance:** unfurls from its centre over 520ms, starting 140ms after the snap.
-- **Reading time:** further presses are ignored until the slip can be read (450ms on the first break, 780ms on repeats, 200ms with reduced motion).
+- **Reading time:** further presses are ignored until the slip is fully open (770ms on the first break, 1100ms on repeats, 240ms with reduced motion).
 
 ### Reduced Motion
 The cookie appears already parted, crumbs and the falling cookie are removed, and the slip fades in over 240ms.
