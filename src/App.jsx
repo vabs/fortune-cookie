@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Cookie from './Cookie';
 import fortunes from './fortunes';
 import './App.css';
@@ -44,6 +44,14 @@ const App = () => {
 
   const readableAt = useRef(0);
 
+  // On screens too small to show everything, bring the new fortune into view.
+  const fortuneRef = useRef(null);
+  useEffect(() => {
+    if (round && fortuneRef.current.scrollIntoView) {
+      fortuneRef.current.scrollIntoView({ block: 'nearest' });
+    }
+  }, [round]);
+
   const breakCookie = () => {
     const now = Date.now();
     if (now < readableAt.current) return;
@@ -57,10 +65,15 @@ const App = () => {
   };
 
   return (
-    <main className="label">
-      <h1 className="title">Fortune Cookie Generator</h1>
+    <main className={`label ${round > 1 ? 'is-again' : ''}`}>
+      <div className="top">
+        <h1 className="title">Fortune Cookie Generator</h1>
+        <p className="fortune" role="status" ref={fortuneRef}>
+          {fortune && <Slip key={round}>{fortune}</Slip>}
+        </p>
+      </div>
 
-      <div className={`stage ${round > 1 ? 'is-again' : ''}`}>
+      <div className="stage">
         {previous && (
           <div className="leaving" key={`leaving-${round}`} aria-hidden="true">
             <Cookie id="old" />
@@ -86,15 +99,11 @@ const App = () => {
             </div>
           )}
         </div>
-
-        <p className="fortune" role="status">
-          {fortune && <Slip key={round}>{fortune}</Slip>}
-        </p>
-
-        <button className="break" type="button" onClick={breakCookie}>
-          {round ? 'Break another' : 'Break a cookie'}
-        </button>
       </div>
+
+      <button className="break" type="button" onClick={breakCookie}>
+        {round ? 'Break another' : 'Break a cookie'}
+      </button>
     </main>
   );
 };

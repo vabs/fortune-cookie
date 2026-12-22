@@ -10,18 +10,18 @@ colors:
 typography:
   display:
     fontFamily: "Jost, Futura, 'Century Gothic', sans-serif"
-    fontSize: "min(2.5rem, 7vw, 8vh)"
+    fontSize: "clamp(1.25rem, min(7vw, 8vh), 2.5rem)"
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.02em"
   body:
     fontFamily: "Jost, Futura, 'Century Gothic', sans-serif"
-    fontSize: "min(clamp(1.1rem, min(5vw, 6vh), 2.4rem), 5.5vw, 6vh, 48px)"
+    fontSize: "clamp(1.35rem, min(5vw, 6vh), 2.4rem)"
     fontWeight: 600
     lineHeight: 1.2
   label:
     fontFamily: "Jost, Futura, 'Century Gothic', sans-serif"
-    fontSize: "min(clamp(1.2rem, 1.9vw, 1.6rem), 6.2vw, 7vh)"
+    fontSize: "clamp(1.2rem, 1.9vw, 1.6rem)"
     fontWeight: 600
     lineHeight: 1.1
 rounded:
@@ -42,7 +42,7 @@ components:
     typography: "{typography.body}"
     rounded: "{rounded.none}"
     padding: "0.7em 1.1em"
-    width: "min(86vw, 720px, 130vh)"
+    width: "min(86vw, 720px, max(130vh, 20em))"
 ---
 
 # Design System: Fortune Cookie Generator
@@ -90,9 +90,9 @@ Four loud, saturated inks and white, used as solid fills.
 **Character:** Heavy geometric sans in the Futura line. It is self-hosted (Latin only) and declared for weights 600 to 800; nothing is set lighter than 600.
 
 ### Hierarchy
-- **Display** (800, `min(2.5rem, 7vw, 8vh)`, 1): the page name only, always on one line.
-- **Body** (600, `min(clamp(1.1rem, min(5vw, 6vh), 2.4rem), 5.5vw, 6vh, 48px)`, 1.2): the fortune, centred and balanced, at most 24em wide. On tall, narrow screens it is `min(clamp(1.1rem, min(6.2vw, 3.2vh), 2.4rem), 6.2vw, 4vh, 48px)`.
-- **Label** (600, `min(clamp(1.2rem, 1.9vw, 1.6rem), 6.2vw, 7vh)`, 1.1): the button. On tall, narrow screens it is `min(clamp(1.3rem, 4vw, 2rem), 6.5vw, 5.2vh)`.
+- **Display** (800, `clamp(1.25rem, min(7vw, 8vh), 2.5rem)`, 1): the page name only, on one line unless browser text is enlarged.
+- **Body** (600, `clamp(1.35rem, min(5vw, 6vh), 2.4rem)`, 1.2): the fortune, centred and balanced, at most 24em wide. On tall, narrow screens it is `clamp(1.25rem, min(6.2vw, 3.2vh), 2.4rem)`.
+- **Label** (600, `clamp(1.2rem, 1.9vw, 1.6rem)`, 1.1): the button. On tall, narrow screens it is `clamp(1.3rem, 4vw, 2rem)`.
 
 All text is in sentence or title case.
 
@@ -100,12 +100,12 @@ All text is in sentence or title case.
 
 One full-height screen with the cookie centred. "Fortune Cookie Generator" sits on one line at the top left, inset `min(48px, 5vw)` from the side and `min(40px, 5vh)` from the top.
 
-The cookie is `min(1040px, 74vw, 112vh)` wide. The slip is centred 36% down the cookie and the button starts 77% down, under the arch. Sizes are capped against viewport height as well as width.
+The cookie is `min(1040px, 74vw, 112vh)` wide. The slip's bottom edge sits 52% down the cookie and the button starts 77% down, under the arch. Sizes are capped against viewport height as well as width.
 
 One adjustment follows the screen's shape, not device widths:
 - **Portrait** (aspect ratio 4/5 or narrower): the cookie widens to `min(94vw, 80vh)`. The slip's bottom edge rises to 22% down the cookie, into the space under the title, so the break stays in view. The button moves 28px below the cookie.
 
-**The Clear Title Rule.** The slip never covers the page name. When space runs out, the slip shrinks or moves; the title stays in its corner.
+**The Clear Title Rule.** The slip never covers the page name. Title, slip and button sit in page flow, so when space runs out the page grows and scrolls instead of overlapping or shrinking text.
 
 ## Elevation & Depth
 
