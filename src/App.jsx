@@ -58,8 +58,11 @@ const App = () => {
   // On screens too small to show everything, bring the new fortune into view.
   const fortuneRef = useRef(null);
   useEffect(() => {
-    if (round && fortuneRef.current.scrollIntoView) {
-      fortuneRef.current.scrollIntoView({ block: 'nearest' });
+    const slip = fortuneRef.current;
+    if (round && slip.scrollIntoView) {
+      // One taller than the screen is read from its first line.
+      const block = slip.offsetHeight > window.innerHeight ? 'start' : 'nearest';
+      slip.scrollIntoView({ block });
     }
   }, [round]);
 
