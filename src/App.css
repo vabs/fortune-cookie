@@ -248,6 +248,7 @@
 
 .slip {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   width: var(--slip);
   min-height: 3.6em;
@@ -263,7 +264,9 @@
 }
 
 .slip-text {
-  max-width: 24em;
+  max-width: min(24em, 100%);
+  /* Break a long word only when it cannot fit on a line of its own. */
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 

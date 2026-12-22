@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Cookie from './Cookie';
 import fortunes from './fortunes';
 import './App.css';
@@ -44,6 +44,17 @@ const App = () => {
 
   const readableAt = useRef(0);
 
+  // A taller or shorter fortune can move the cookie. Hold the outgoing one where
+  // it was when pressed, so it falls from there instead of jumping first.
+  const stageRef = useRef(null);
+  const leavingRef = useRef(null);
+  const pressedAt = useRef(0);
+  useLayoutEffect(() => {
+    if (leavingRef.current) {
+      leavingRef.current.style.top = `${pressedAt.current - stageRef.current.offsetTop}px`;
+    }
+  }, [round]);
+
   // On screens too small to show everything, bring the new fortune into view.
   const fortuneRef = useRef(null);
   useEffect(() => {
@@ -56,6 +67,7 @@ const App = () => {
     const now = Date.now();
     if (now < readableAt.current) return;
     readableAt.current = now + breakDuration(round === 0);
+    pressedAt.current = stageRef.current.offsetTop;
 
     setState((state) => ({
       round: state.round + 1,
@@ -73,9 +85,9 @@ const App = () => {
         </p>
       </div>
 
-      <div className="stage">
+      <div className="stage" ref={stageRef}>
         {previous && (
-          <div className="leaving" key={`leaving-${round}`} aria-hidden="true">
+          <div className="leaving" key={`leaving-${round}`} ref={leavingRef} aria-hidden="true">
             <Cookie id="old" />
             <Slip>{previous}</Slip>
           </div>
